@@ -1,0 +1,34 @@
+name: Auto-merge
+
+# Merges Dependabot updates to build and test tools once CI passes. Libraries that ship
+# inside the package wait for a maintainer to test them on a real robot. Merging never
+# publishes a release.
+on: pull_request
+
+permissions: {}
+
+jobs:
+  tools:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Read the update details
+        id: update
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+
+      - name: Merge when CI passes
+        run: |
+          echo "Updates: $NAMES"
+          if [ -z "$NAMES" ] || echo "$NAMES" | grep -qE '@grpc/|protobufjs|jpeg-js|@js-sdsl/|lodash\.camelcase|(^|, )long(,|$)'; then
+            echo 'Waiting for a maintainer.'
+          else
+            gh pr merge --auto --squash "$PR"
+          fi
+        env:
+          NAMES: ${{ steps.update.outputs.dependency-names }}
+          PR: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ github.token }}
