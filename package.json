@@ -55,7 +55,7 @@
 		"eslint": "10.17.0",
 		"jpeg-js": "0.4.4",
 		"prettier": "3.10.3",
-		"protobufjs": "7.6.6",
+		"protobufjs": "8.8.1",
 		"release-it": "21.3.0",
 		"typescript": "5.9.3"
 	},
