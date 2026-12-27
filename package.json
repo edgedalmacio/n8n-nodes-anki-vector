@@ -57,7 +57,7 @@
 		"prettier": "3.8.3",
 		"protobufjs": "7.6.6",
 		"release-it": "21.2.0",
-		"typescript": "5.9.3"
+		"typescript": "7.1.2"
 	},
 	"release-it": {
 		"git": {
