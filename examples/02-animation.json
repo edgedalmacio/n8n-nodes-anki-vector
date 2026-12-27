@@ -1,0 +1,48 @@
+{
+  "name": "Vector \u2022 Good robot",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Start",
+      "id": "c56eaf93-e907-4875-95a4-8127ebebf573",
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Play Good Robot",
+      "id": "9f8ec187-087d-4d13-87ee-2b0577d94102",
+      "position": [
+        260,
+        0
+      ],
+      "type": "CUSTOM.vector",
+      "typeVersion": 1,
+      "parameters": {
+        "resource": "animation",
+        "operation": "trigger",
+        "trigger": "Feedback_GoodRobot"
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Play Good Robot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

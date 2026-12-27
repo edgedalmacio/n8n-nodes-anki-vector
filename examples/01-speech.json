@@ -1,0 +1,48 @@
+{
+  "name": "Vector \u2022 Say hello",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Start",
+      "id": "2cccdf2e-6fd0-4783-9ed4-b346c67c5f4a",
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Say hello",
+      "id": "1e73e1dc-9c10-406e-95ba-4f56d0fa7348",
+      "position": [
+        260,
+        0
+      ],
+      "type": "CUSTOM.vector",
+      "typeVersion": 1,
+      "parameters": {
+        "resource": "speech",
+        "operation": "say",
+        "text": "Hello! I am ready for my first workflow."
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Say hello",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

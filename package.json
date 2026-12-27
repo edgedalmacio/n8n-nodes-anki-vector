@@ -1,0 +1,70 @@
+{
+	"name": "n8n-nodes-anki-vector",
+	"version": "0.1.0",
+	"description": "n8n community node to control an Anki Vector robot and react to its events over the local network",
+	"license": "MIT",
+	"homepage": "https://github.com/edgedalmacio/n8n-nodes-anki-vector#readme",
+	"keywords": [
+		"n8n-community-node-package",
+		"anki-vector",
+		"robotics",
+		"wireos",
+		"wirepod"
+	],
+	"author": {
+		"name": "edgedalmacio",
+		"email": "102205+edgedalmacio@users.noreply.github.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/edgedalmacio/n8n-nodes-anki-vector.git"
+	},
+	"bugs": {
+		"url": "https://github.com/edgedalmacio/n8n-nodes-anki-vector/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build && node scripts/bundle.mjs",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "node --test \"test/*.test.js\"",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": false,
+		"credentials": [
+			"dist/credentials/VectorApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Vector/Vector.node.js",
+			"dist/nodes/Vector/VectorTrigger.node.js",
+			"dist/nodes/Vector/VectorMemory.node.js"
+		]
+	},
+	"devDependencies": {
+		"@grpc/grpc-js": "1.14.7",
+		"@grpc/proto-loader": "0.8.1",
+		"@n8n/node-cli": "1.7.4",
+		"esbuild": "0.28.2",
+		"eslint": "9.39.4",
+		"jpeg-js": "0.4.4",
+		"prettier": "3.8.3",
+		"protobufjs": "7.6.6",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3"
+	},
+	"release-it": {
+		"git": {
+			"tagName": "v${version}"
+		}
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

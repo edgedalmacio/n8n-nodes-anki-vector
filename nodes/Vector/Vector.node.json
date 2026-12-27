@@ -1,0 +1,14 @@
+{
+	"node": "n8n-nodes-anki-vector.vector",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Miscellaneous"],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://github.com/edgedalmacio/n8n-nodes-anki-vector#credentials" }
+		],
+		"primaryDocumentation": [
+			{ "url": "https://github.com/edgedalmacio/n8n-nodes-anki-vector#readme" }
+		]
+	}
+}

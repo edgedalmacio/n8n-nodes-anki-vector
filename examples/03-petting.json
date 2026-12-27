@@ -1,0 +1,77 @@
+{
+  "name": "Vector \u2022 Thank you for a pet",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Listen for touch",
+      "id": "191c0cba-7106-458e-9b75-800052572105",
+      "position": [
+        0,
+        0
+      ],
+      "type": "CUSTOM.vectorTrigger",
+      "typeVersion": 1,
+      "parameters": {
+        "events": [
+          "touch"
+        ]
+      }
+    },
+    {
+      "name": "Only after release",
+      "id": "51d45632-ebdc-4f3e-bf81-5255a1fe0f9b",
+      "position": [
+        260,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $input.all().filter(({ json }) => json.event === 'touch' && json.active === false);"
+      }
+    },
+    {
+      "name": "Thank you",
+      "id": "a10d7c8e-f30c-4ff1-a577-c593d922fc84",
+      "position": [
+        520,
+        0
+      ],
+      "type": "CUSTOM.vector",
+      "typeVersion": 1,
+      "parameters": {
+        "resource": "speech",
+        "operation": "say",
+        "text": "That was a lovely pat. Thank you!"
+      }
+    }
+  ],
+  "connections": {
+    "Listen for touch": {
+      "main": [
+        [
+          {
+            "node": "Only after release",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only after release": {
+      "main": [
+        [
+          {
+            "node": "Thank you",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

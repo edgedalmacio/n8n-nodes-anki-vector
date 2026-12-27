@@ -1,0 +1,52 @@
+name: Release
+
+# Publishes a GitHub release for every version tag. To release:
+#   1. Add a section for the new version to CHANGELOG.md.
+#   2. Set the version with: npm version <version> --no-git-tag-version
+#   3. Commit, push to main and wait for CI to pass.
+#   4. Push a matching tag, such as v0.1.1.
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Install dependencies
+        run: 'npm ci'
+
+      - name: Run lint
+        run: 'npm run lint'
+
+      - name: Run build
+        run: 'npm run build'
+
+      - name: Run tests
+        run: 'npm test'
+
+      - name: Prepare the zip and notes
+        run: |
+          node scripts/package.mjs "$GITHUB_REF_NAME"
+          zip="vector-sdk-${GITHUB_REF_NAME#v}.zip"
+          (cd release/files && zip -qrX "../$zip" .)
+          cd release && sha256sum "$zip" > SHA256SUMS
+
+      - name: Publish the release
+        run: >-
+          gh release create "$GITHUB_REF_NAME" release/*.zip release/SHA256SUMS
+          --verify-tag --title "$GITHUB_REF_NAME" --notes-file release/notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
