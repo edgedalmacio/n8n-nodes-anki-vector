@@ -1,34 +1,72 @@
 name: Auto-merge
 
-# Merges Dependabot updates to build and test tools once CI passes. Libraries that ship
-# inside the package wait for a maintainer to test them on a real robot. Merging never
-# publishes a release.
+# Merges a Dependabot update once CI passes, but only if the package it builds is
+# identical. Anything that changes what people install waits for a maintainer to test it
+# on a real robot. Merging never publishes a release.
 on: pull_request
 
 permissions: {}
 
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
-  tools:
+  # Runs the update's code, so it must not get write access.
+  compare:
     if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      identical: ${{ steps.compare.outputs.identical }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Build with and without the update
+        id: compare
+        run: |
+          git worktree add -q ../before HEAD^1
+          fingerprint() {
+            (cd "$1" && npm ci --no-audit --no-fund && npm run build) >&2 || return 1
+            (cd "$1/dist" && find . -type f ! -name '*.tsbuildinfo' ! -name package.json \
+              -exec sha256sum {} + | LC_ALL=C sort -k2)
+          }
+          fingerprint ../before > "$RUNNER_TEMP/before"
+          fingerprint . > "$RUNNER_TEMP/after"
+          test -s "$RUNNER_TEMP/before"
+          if diff "$RUNNER_TEMP/before" "$RUNNER_TEMP/after"; then
+            echo 'identical=true' >> "$GITHUB_OUTPUT"
+          fi
+
+  merge:
+    needs: compare
+    if: ${{ !cancelled() && github.event.pull_request.user.login == 'dependabot[bot]' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
 
     steps:
-      - name: Read the update details
-        id: update
-        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
-
-      - name: Merge when CI passes
+      - name: Merge when CI passes, or wait
         run: |
-          echo "Updates: $NAMES"
-          if [ -z "$NAMES" ] || echo "$NAMES" | grep -qE '@grpc/|protobufjs|jpeg-js|@js-sdsl/|lodash\.camelcase|(^|, )long(,|$)'; then
-            echo 'Waiting for a maintainer.'
+          if [ "$IDENTICAL" = true ]; then
+            gh pr merge --auto --squash --match-head-commit "$HEAD" "$PR"
           else
-            gh pr merge --auto --squash "$PR"
+            echo '::notice::The package changes, so this waits for a maintainer.'
+            gh pr merge --disable-auto "$PR" || true
           fi
         env:
-          NAMES: ${{ steps.update.outputs.dependency-names }}
+          IDENTICAL: ${{ needs.compare.outputs.identical }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
           PR: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ github.token }}

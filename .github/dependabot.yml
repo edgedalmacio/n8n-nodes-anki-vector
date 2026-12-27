@@ -8,7 +8,7 @@ updates:
     cooldown:
       default-days: 7
     groups:
-      # These ship inside the package. Keep this list in step with auto-merge.yml.
+      # These ship inside the package, so they need a test on a real robot.
       robot-libraries:
         patterns: ['@grpc/*', '*protobufjs*', 'jpeg-js', '@js-sdsl/*', 'lodash.camelcase', 'long']
       minor-and-patch:
