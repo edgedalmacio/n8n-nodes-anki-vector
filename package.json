@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-anki-vector",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community node to control an Anki Vector robot and react to its events over the local network",
 	"license": "MIT",
 	"homepage": "https://github.com/edgedalmacio/n8n-nodes-anki-vector#readme",

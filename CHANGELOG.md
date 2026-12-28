@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.1
+
+Maintenance release with no new features. Nothing to change in your workflows or credentials.
+
+- Updated the bundled protobufjs library, used to communicate with Vector, from 7.6.6 to 8.8.1.
+- Confirmed on a real robot that Topic Memory picks up a new conversation.
+
+To install or update, download the zip below and follow the [installation steps](https://github.com/edgedalmacio/n8n-nodes-anki-vector#installation).
+
+Touch, speech, animations, the dock and camera checks and Topic Memory were tested on a Vector 2.0 running WireOS. Pickup, cube and face events were not retested on the robot with this version. Recovery after a Wi-Fi drop has still only been tested in simulation.
+
 ## 0.1.0
 
 First release.
