@@ -1,5 +1,7 @@
 # n8n-nodes-anki-vector
 
+[![CI](https://github.com/edgedalmacio/n8n-nodes-anki-vector/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/edgedalmacio/n8n-nodes-anki-vector/actions/workflows/ci.yml)
+
 This is an n8n community node. It lets you control an Anki Vector robot, and start workflows when something happens to it, from self-hosted [n8n](https://n8n.io/).
 
 It connects directly to a Vector on your local network. It is an unofficial community project, not made or endorsed by Anki or Digital Dream Labs.
