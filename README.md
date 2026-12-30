@@ -51,7 +51,9 @@ Commands and events travel directly between n8n and the robot over your local ne
 
 ## Installation
 
-This package is not verified by n8n, and n8n blocks unverified packages by default. In self-hosted n8n, as an owner or admin:
+This package is not verified by n8n. It talks to the robot over gRPC, which needs a bundled library and low-level features that n8n does not allow in verified nodes. The source is public, and npm shows which GitHub commit each version was built from.
+
+n8n blocks unverified packages by default. In self-hosted n8n, as an owner or admin:
 
 1. Set the environment variable `N8N_UNVERIFIED_PACKAGES_ENABLED=true` and restart n8n. This allows any unverified community package to be installed, so only install ones you trust.
 2. Go to **Settings > Community nodes** and select **Install**.
