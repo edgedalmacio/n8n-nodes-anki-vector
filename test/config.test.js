@@ -79,7 +79,7 @@ test('recovery cooldown and cache isolation follow the credential',async()=>{
 });
 test('registered files and both icons exist, and nothing needs installing',()=>{
  const fs=require('node:fs'),path=require('node:path'),pkg=require('../package.json');
- assert.deepEqual(pkg.files,['dist']);assert.equal(pkg.dependencies,undefined);
+ assert.deepEqual(pkg.files,['dist','!dist/tsconfig.tsbuildinfo']);assert.equal(pkg.dependencies,undefined);
  for(const file of [...pkg.n8n.nodes,...pkg.n8n.credentials]){
   const full=path.join(__dirname,'..',file),Type=require(full)[path.basename(file).split('.')[0]];
   const instance=new Type();

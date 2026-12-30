@@ -20,7 +20,7 @@
         260,
         0
       ],
-      "type": "CUSTOM.vector",
+      "type": "n8n-nodes-anki-vector.vector",
       "typeVersion": 1,
       "parameters": {
         "resource": "animation",

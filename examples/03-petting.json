@@ -9,7 +9,7 @@
         0,
         0
       ],
-      "type": "CUSTOM.vectorTrigger",
+      "type": "n8n-nodes-anki-vector.vectorTrigger",
       "typeVersion": 1,
       "parameters": {
         "events": [
@@ -38,7 +38,7 @@
         520,
         0
       ],
-      "type": "CUSTOM.vector",
+      "type": "n8n-nodes-anki-vector.vector",
       "typeVersion": 1,
       "parameters": {
         "resource": "speech",

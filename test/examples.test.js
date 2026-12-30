@@ -11,10 +11,10 @@ for(const file of files)test(file,()=>{
  for(const [i,n] of w.nodes.entries()){
   assert.ok(!n.credentials);
   if(i)assert.equal(w.connections[w.nodes[i-1].name].main[0][0].node,n.name);
-  if(n.type==='CUSTOM.'+action.name){
+  if(n.type==='n8n-nodes-anki-vector.'+action.name){
    assert.ok(action.properties.some(p=>p.name==='operation'&&p.displayOptions.show.resource.includes(n.parameters.resource)&&p.options.some(o=>o.value===n.parameters.operation)));
    assert.ok(n.parameters.operation==='say'?n.parameters.text:n.parameters.trigger);
-  }else if(n.type==='CUSTOM.'+trigger.name){
+  }else if(n.type==='n8n-nodes-anki-vector.'+trigger.name){
    assert.deepEqual(n.parameters.events,['touch']);
   }else if(n.type==='n8n-nodes-base.code'){
    const run=new Function('$input',n.parameters.jsCode);

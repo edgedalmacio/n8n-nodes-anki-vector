@@ -50,7 +50,17 @@ Commands and events travel directly between n8n and the robot over your local ne
 
 ## Installation
 
-This package is not on npm yet. To install a release build:
+In self-hosted n8n, as an owner or admin:
+
+1. Go to **Settings > Community nodes** and select **Install**.
+2. Enter `n8n-nodes-anki-vector` and confirm that you understand the risks of installing unverified community code.
+3. Search for **Vector** in the node panel.
+
+See n8n's [community node installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) for more help.
+
+### Manual installation
+
+Use this if your n8n cannot reach npm. Install the package one way only, not both, or each node appears twice.
 
 1. Download the zip from the [releases page](https://github.com/edgedalmacio/n8n-nodes-anki-vector/releases) and extract it.
 2. Copy the `vector-sdk` folder into your persistent n8n custom extensions folder. With Docker this is usually `/home/node/.n8n/custom/` inside the container.
@@ -59,6 +69,8 @@ This package is not on npm yet. To install a release build:
 To build it yourself, use the Node.js version in `.nvmrc`, run `npm ci` and `npm run build`, then copy the contents of `dist/` into that folder instead.
 
 Keep backups and other copies outside the custom folder, because n8n loads every node file inside it.
+
+n8n gives manually installed nodes a different internal name, so workflows made with one method need their Vector nodes replaced to work with the other.
 
 ## Operations
 
@@ -101,7 +113,7 @@ Import an example into a new workflow and select your credential on each Vector 
 2. [Good robot](examples/02-animation.json) plays an animation. Use **List Triggers** if your firmware does not have `Feedback_GoodRobot`.
 3. [Thank you for a pet](examples/03-petting.json) replies about three seconds after you stop petting the robot. Activate the workflow first.
 
-The examples use the `CUSTOM.` node names from the custom folder installation above. A version installed from npm would use `n8n-nodes-anki-vector.` instead.
+The examples use the npm node names. For a manual installation, replace `n8n-nodes-anki-vector.` with `CUSTOM.` in the file before importing it.
 
 ### Moving the robot
 

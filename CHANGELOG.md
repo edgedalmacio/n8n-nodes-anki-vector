@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2
+
+Packaging and documentation only. The nodes are the same as in 0.1.1.
+
+- Added instructions for installing from npm through n8n's **Community nodes** settings.
+- Changed the example workflows to use the npm node names. The README explains how to use them with a manual installation.
+- Left an unneeded build file out of the npm package.
+
+To install manually, download the zip below and follow the [installation steps](https://github.com/edgedalmacio/n8n-nodes-anki-vector#manual-installation).
+
 ## 0.1.1
 
 Maintenance release with no new features. Nothing to change in your workflows or credentials.
