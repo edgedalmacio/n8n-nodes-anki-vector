@@ -60,6 +60,8 @@ This package is not verified by n8n, and n8n blocks unverified packages by defau
 
 If you see "not vetted for installation", the setting in step 1 is missing or n8n has not been restarted.
 
+To update, use **Settings > Community nodes**. n8n does not need a restart, but turn any active workflow that uses **Vector Trigger** off and on again so that it uses the new version.
+
 See n8n's [community node installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) for more help.
 
 ### Manual installation
