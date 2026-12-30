@@ -87,3 +87,5 @@ jobs:
           npm run release
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # npm requires this to publish a new package with provenance.
+          NPM_CONFIG_ACCESS: public
