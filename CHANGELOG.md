@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3
+
+Documentation only. The nodes are the same as in 0.1.2.
+
+- Corrected the npm installation steps: n8n only installs unverified packages when `N8N_UNVERIFIED_PACKAGES_ENABLED` is set to `true`.
+
+To install manually, download the zip below and follow the [installation steps](https://github.com/edgedalmacio/n8n-nodes-anki-vector#manual-installation).
+
 ## 0.1.2
 
 Packaging and documentation only. The nodes are the same as in 0.1.1.

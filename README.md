@@ -50,17 +50,20 @@ Commands and events travel directly between n8n and the robot over your local ne
 
 ## Installation
 
-In self-hosted n8n, as an owner or admin:
+This package is not verified by n8n, and n8n blocks unverified packages by default. In self-hosted n8n, as an owner or admin:
 
-1. Go to **Settings > Community nodes** and select **Install**.
-2. Enter `n8n-nodes-anki-vector` and confirm that you understand the risks of installing unverified community code.
-3. Search for **Vector** in the node panel.
+1. Set the environment variable `N8N_UNVERIFIED_PACKAGES_ENABLED=true` and restart n8n. This allows any unverified community package to be installed, so only install ones you trust.
+2. Go to **Settings > Community nodes** and select **Install**.
+3. Enter `n8n-nodes-anki-vector` and confirm that you understand the risks.
+4. Search for **Vector** in the node panel.
+
+If you see "not vetted for installation", the setting in step 1 is missing or n8n has not been restarted.
 
 See n8n's [community node installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) for more help.
 
 ### Manual installation
 
-Use this if your n8n cannot reach npm. Install the package one way only, not both, or each node appears twice.
+Use this if your n8n cannot reach npm, or if you do not want to allow unverified packages. Install the package one way only, not both, or each node appears twice.
 
 1. Download the zip from the [releases page](https://github.com/edgedalmacio/n8n-nodes-anki-vector/releases) and extract it.
 2. Copy the `vector-sdk` folder into your persistent n8n custom extensions folder. With Docker this is usually `/home/node/.n8n/custom/` inside the container.
